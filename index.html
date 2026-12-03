@@ -217,7 +217,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}
   <button class="x" id="aclose">×</button>
   <h2 data-i="admin"></h2>
    <div id="alang"></div>
-  <div id="alogin"><div id="ghbox"><div class="note" style="margin:0 0 10px" data-i="ghnote"></div><button class="send" id="ghbtn" style="background:#24292f" data-i="ghbtn"></button></div><div id="pinbox" style="display:none"><button type="button" class="send" id="pkunl" style="background:linear-gradient(135deg,#4ade80,#22d3ee);color:#04210f" data-i="pkUnlock"></button><div class="note" id="pinhint" style="margin:0 0 8px"></div><input id="pin" type="password"><button class="send" id="pinok" style="background:var(--g)" data-i="enter"></button></div></div>
+  <div id="alogin"><div id="ghbox"><div class="note" style="margin:0 0 10px" data-i="ghnote"></div><button class="send" id="ghbtn" style="background:#24292f" data-i="ghbtn"></button></div><div id="pinbox" style="display:none"><button type="button" class="send" id="bio_unl" style="display:none;background:linear-gradient(135deg,#4ade80,#22d3ee);color:#04210f;margin-bottom:8px"></button><button type="button" class="send" id="pkunl" style="background:linear-gradient(135deg,#4ade80,#22d3ee);color:#04210f" data-i="pkUnlock"></button><div class="note" id="pinhint" style="margin:0 0 8px"></div><input id="pin" type="password"><button class="send" id="pinok" style="background:var(--g)" data-i="enter"></button></div></div>
   <div id="apanel" style="display:none">
     <div id="wmst" style="font-size:12px;opacity:.8;margin-bottom:6px"></div>
     <div class="atab" id="at_orders" style="display:none"><div class="hint" id="ah_orders"></div>    <div class="sec" style="margin-top:18px;border-top:1px solid #fff3;padding-top:12px"><span class="lbl" data-i="ordt"></span> <button type="button" class="btn2" id="oref" style="width:auto;padding:4px 12px;font-size:13px" data-i="ordref"></button>
@@ -293,7 +293,14 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none}
     <div class="sec card" style="margin-top:18px;border-top:1px solid #fff3;padding-top:12px"><div class="ct" id="ct3"></div><div class="ch" id="ch3"></div><span class="lbl" data-i="pkT"></span>
       <div style="font-size:13px;opacity:.75;margin:4px 0" data-i="pkH"></div>
       <button type="button" class="btn2" id="pkon" style="width:100%" data-i="pkOn"></button><div id="pkl"></div>
-    </div>
+
+    <div id="cpcard" style="margin-top:18px;border-top:1px solid #fff3;padding-top:12px"><span class="lbl" id="cp_t"></span>
+      <div style="font-size:13px;opacity:.75;margin:4px 0" id="cp_h"></div>
+      <input id="cp_old" type="password" autocomplete="off" style="width:100%;margin:4px 0"><input id="cp_new" type="password" autocomplete="off" style="width:100%;margin:4px 0"><input id="cp_new2" type="password" autocomplete="off" style="width:100%;margin:4px 0">
+      <button type="button" class="btn2" id="cp_go" style="width:100%"></button>
+      <div id="biobox" style="display:none;margin-top:14px;border-top:1px solid #fff3;padding-top:12px"><span class="lbl" id="bio_t"></span><div style="font-size:13px;opacity:.75;margin:4px 0" id="bio_h"></div>
+        <button type="button" class="btn2" id="bio_on" style="width:100%"></button><button type="button" class="btn2" id="bio_off" style="width:100%;margin-top:6px"></button></div>
+    </div></div>
     <div class="sec card" style="margin-top:18px;border-top:1px solid #fff3;padding-top:12px"><div class="ct" id="ct4"></div><div class="ch" id="ch4"></div><span class="lbl" data-i="aiAT"></span>
       <div style="font-size:13px;opacity:.75;margin:4px 0" data-i="aiAH"></div>
       <button type="button" class="btn2" id="aitog" style="width:100%"></button>
@@ -986,6 +993,40 @@ upd();setInterval(upd,800);
 B.querySelector(".qsh").onclick=function(){document.getElementById("shs").click()};
 B.querySelector(".qcp").onclick=function(){var c=this,x=X[lang]||X.ar;c._b=1;document.getElementById("shcp").click();c.textContent=x[5];setTimeout(function(){c._b=0;upd()},1500)};
 B.querySelector(".qdl").onclick=function(){var sv=B.querySelector(".qc svg").cloneNode(true);sv.setAttribute("width","41");sv.setAttribute("height","41");var u="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(sv)),im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=cv.height=984;var g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.fillStyle="#fff";g.fillRect(0,0,984,984);g.drawImage(im,0,0,984,984);cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="store-me-qr.png";document.body.appendChild(a);a.click();a.remove()},"image/png")};im.src=u}})();
+</script>
+
+<script>
+(function(){
+var D={ar:{t:"تغيير رمز الإدارة",h:"اكتب الرمز القديم ثم الرمز الجديد (6 أحرف أو أكثر). بعد التغيير تُحذف البصمات القديمة فقط.",o:"الرمز القديم",n:"الرمز الجديد",n2:"أعد كتابة الرمز الجديد",go:"تغيير الرمز",ok:"تم تغيير الرمز ✓",mis:"الرمزان الجدد غير متطابقين",sh:"الرمز قصير (6 أحرف على الأقل)",bad:"الرمز القديم غير صحيح",bt:"بصمة التطبيق",bh:"افتح لوحة الإدارة ببصمتك داخل هذا التطبيق. الرمز يبقى مشفرا في الهاتف فقط.",bon:"تفعيل البصمة في التطبيق",boff:"إيقاف بصمة التطبيق",bun:"🔓 فتح ببصمة التطبيق",bok:"تم تفعيل البصمة ✓",bno:"لم تنجح البصمة",bask:"أدخل رمز الإدارة لتفعيل البصمة:",boffok:"تم إيقاف البصمة"},
+fr:{t:"Changer le code admin",h:"Entrez l'ancien code puis le nouveau (6 caractères minimum). Seules les anciennes empreintes web sont supprimées.",o:"Ancien code",n:"Nouveau code",n2:"Répétez le nouveau code",go:"Changer le code",ok:"Code changé ✓",mis:"Les deux nouveaux codes ne correspondent pas",sh:"Code trop court (6 minimum)",bad:"Ancien code incorrect",bt:"Empreinte de l'application",bh:"Ouvrez l'admin avec votre empreinte dans cette application. Le code reste chiffré sur le téléphone uniquement.",bon:"Activer l'empreinte dans l'application",boff:"Désactiver l'empreinte de l'application",bun:"🔓 Ouvrir avec l'empreinte (appli)",bok:"Empreinte activée ✓",bno:"Échec de l'empreinte",bask:"Entrez le code admin pour activer l'empreinte :",boffok:"Empreinte désactivée"},
+en:{t:"Change admin passcode",h:"Enter the old passcode, then the new one (6 characters or more). Only old web fingerprints are removed.",o:"Old passcode",n:"New passcode",n2:"Repeat the new passcode",go:"Change passcode",ok:"Passcode changed ✓",mis:"The two new passcodes do not match",sh:"Too short (6 characters minimum)",bad:"Old passcode is wrong",bt:"App fingerprint",bh:"Open the admin with your fingerprint inside this app. The passcode stays encrypted on this phone only.",bon:"Enable fingerprint in the app",boff:"Turn off app fingerprint",bun:"🔓 Unlock with app fingerprint",bok:"Fingerprint enabled ✓",bno:"Fingerprint failed",bask:"Enter the admin passcode to enable fingerprint:",boffok:"Fingerprint turned off"}};
+function X(k){return (D[window.lang]||D.ar)[k]}
+function B(){return window.Bio&&typeof window.Bio.can=="function"?window.Bio:null}
+function set(id,k,ph){var e=document.getElementById(id);if(!e)return;if(ph)e.placeholder=X(k);else e.textContent=X(k)}
+function cpInit(){set("cp_t","t");set("cp_h","h");set("cp_old","o",1);set("cp_new","n",1);set("cp_new2","n2",1);set("cp_go","go");
+ set("bio_t","bt");set("bio_h","bh");set("bio_on","bon");set("bio_off","boff");set("bio_unl","bun");
+ var b=B(),box=document.getElementById("biobox");if(box)box.style.display=(b&&b.can())?"block":"none";if(b){var pk=document.getElementById("pkon");if(pk){pk.style.display="none";var pp=pk.previousElementSibling;if(pp)pp.style.display="none";var pl=pk.parentNode.querySelector("[data-i=pkT]");if(pl)pl.style.display="none";var pkl=document.getElementById("pkl");if(pkl)pkl.style.display="none"}var pu=document.getElementById("pkunl");if(pu)pu.style.display="none"}bioShow()}
+function bioShow(){var b=B(),u=document.getElementById("bio_unl");if(!u)return;u.style.display=(b&&b.can()&&b.has())?"block":"none";
+ var off=document.getElementById("bio_off");if(off)off.style.display=(b&&b.has())?"block":"none"}
+var _al=window.applyLang;if(typeof _al=="function")window.applyLang=function(){_al.apply(this,arguments);try{cpInit()}catch(e){}};
+var _sp=window.showPanel;if(typeof _sp=="function")window.showPanel=function(){_sp.apply(this,arguments);try{cpInit()}catch(e){}};
+var _ao=window.adminOpen;if(typeof _ao=="function")window.adminOpen=function(){_ao.apply(this,arguments);try{cpInit()}catch(e){}};
+document.getElementById("cp_go").onclick=function(){
+ var o=document.getElementById("cp_old").value,n=document.getElementById("cp_new").value,n2=document.getElementById("cp_new2").value;
+ if(n.length<6){alert(X("sh"));return}if(n!==n2){alert(X("mis"));return}
+ api("rpc/admin_set",{old_pass:o,new_pass:n}).then(function(){window.PASS=n;try{localStorage.removeItem("sm_pk")}catch(e){}
+  ["cp_old","cp_new","cp_new2"].forEach(function(i){document.getElementById(i).value=""});
+  var b=B();if(b&&b.has())b.save(n);alert(X("ok"));try{pkShow();pkList()}catch(e){}}).catch(function(){alert(X("bad"))})};
+window.__bioSaved=function(ok){alert(ok?X("bok"):X("bno"));cpInit()};
+window.__bioFill=function(code){var p=document.getElementById("pin");p.value=code;document.getElementById("pinok").click()};
+window.__bioFail=function(){alert(X("bno"))};
+document.getElementById("bio_on").onclick=function(){var b=B();if(!b)return;
+ var code=(!window.PASS||String(window.PASS).indexOf("pk_")==0)?prompt(X("bask")):window.PASS;if(!code)return;
+ api("rpc/admin_set_setting",{pass:code,k:"wa",v:window.WA}).then(function(){b.save(code)}).catch(function(){alert(X("bad"))})};
+document.getElementById("bio_off").onclick=function(){var b=B();if(b){b.clear();alert(X("boffok"));cpInit()}};
+document.getElementById("bio_unl").onclick=function(){var b=B();if(b)b.unlock()};
+try{cpInit()}catch(e){}
+})();
 </script>
 </body>
 </html>
